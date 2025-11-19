@@ -11,17 +11,7 @@ const FAMILY = [
 
 function Home() {
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden text-white"
-      // HIER IS DE MAGIE: Dezelfde achtergrond als de andere pagina's
-      style={{
-        backgroundImage:
-          "linear-gradient(to bottom right, #EF4444, #b53535), url(/src/assets/christmas-bg-pattern.svg)",
-        backgroundBlendMode: "overlay",
-        backgroundSize: "cover, 100px 100px",
-        backgroundAttachment: "fixed",
-      }}
-    >
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden text-white">
       <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
         {/* Titel */}
         <h1

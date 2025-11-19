@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  margin: 0; /* Zorgt dat er geen standaard marges zijn */
+  min-height: 100vh;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif; /* Een algemeen font */
+
+  /* Nieuwe, donkerdere kerst-achtergrond */
+  background-color: #8b0000; /* Donkerder Rood */
+  background-image: linear-gradient(to bottom right, #b22222, #8b0000),
+    url("/src/assets/christmas-bg-pattern.svg");
+  background-blend-mode: overlay; /* Mengt de gradient met het patroon */
+  background-size: cover, 100px 100px; /* Cover voor de gradient, 100px voor het patroon */
+  background-attachment: fixed; /* Zorgt dat de achtergrond stil blijft staan bij scrollen */
+  color: #333; /* Standaard tekstkleur, wordt later door Tailwind overschreven */
+}
 /* Sneeuw animatie */
 @keyframes snowfall {
   0% {

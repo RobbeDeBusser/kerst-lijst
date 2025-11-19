@@ -69,16 +69,7 @@ function PersonPage() {
 
   return (
     // FULL KERST ACHTERGROND!
-    <div
-      className="min-h-screen p-4 pb-32 relative text-gray-800"
-      style={{
-        backgroundImage:
-          "linear-gradient(to bottom right, #EF4444, #b53535), url(/src/assets/christmas-bg-pattern.svg)", // Je hebt een kerstpatroon nodig!
-        backgroundBlendMode: "overlay",
-        backgroundSize: "cover, 100px 100px", // Patroon grootte
-        backgroundAttachment: "fixed",
-      }}
-    >
+    <div className="min-h-screen p-4 pb-32 relative text-gray-800">
       {/* Fallback voor het patroon als je die niet hebt */}
       <div
         className="absolute inset-0 opacity-10 pointer-events-none"
