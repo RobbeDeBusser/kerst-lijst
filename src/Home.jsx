@@ -1,115 +1,98 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-
-// 👨‍👩‍👧‍👦 PAS HIER JE GEZINSLEDEN AAN!
-const FAMILY = [
-  { name: "Papa", color: "from-blue-500 to-blue-700" },
-  { name: "Mama", color: "from-pink-500 to-pink-700" },
-  { name: "Robbe", color: "from-green-500 to-green-700" },
-  { name: "Brent", color: "from-purple-500 to-purple-700" },
-  { name: "Janina", color: "from-yellow-600 to-yellow-800" },
-];
+import { FAMILY } from "./family";
+import { useAuth } from "./AuthContext";
 
 function Home() {
-  const [currentUser, setCurrentUser] = useState(
-    localStorage.getItem("kerst_user") || null
-  );
+  const { user, ready, login, logout } = useAuth();
 
-  const handleLogin = (name) => {
-    localStorage.setItem("kerst_user", name);
-    setCurrentUser(name);
-  };
-
-  const logout = () => {
-    localStorage.removeItem("kerst_user");
-    setCurrentUser(null);
-  };
-
-  // 🛑 DE LOGIN PAGINA (Als we nog niet weten wie je bent)
-  if (!currentUser) {
+  if (!ready) {
     return (
-      <div
-        className="min-h-screen flex flex-col items-center justify-center p-6 text-white"
-        style={{
-          backgroundColor: "#8B0000",
-          backgroundImage:
-            "linear-gradient(to bottom right, #B22222, #8B0000), url('/src/assets/christmas-bg-pattern.svg')",
-          backgroundBlendMode: "overlay",
-          backgroundSize: "cover, 100px 100px",
-        }}
-      >
-        <h1
-          className="text-5xl font-bold mb-8 text-yellow-300 drop-shadow-lg"
-          style={{ fontFamily: '"Mountains of Christmas", serif' }}
-        >
-          Wie ben jij?
-        </h1>
-        <div className="grid grid-cols-1 gap-4 w-full max-w-md">
-          {FAMILY.map((member) => (
-            <button
-              key={member.name}
-              onClick={() => handleLogin(member.name)}
-              className="bg-white text-red-800 font-bold text-2xl py-4 rounded-xl shadow-lg hover:scale-105 transition transform border-b-4 border-red-900"
-              style={{ fontFamily: '"Mountains of Christmas", serif' }}
-            >
-              🎅 Ik ben {member.name}
-            </button>
-          ))}
+      <div className="min-h-screen flex items-center justify-center text-yellow-300 text-2xl font-kerst">
+        Even laden…
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:p-6 text-white relative z-10">
+        <div className="w-full max-w-md">
+          <div className="text-center mb-8">
+            <p className="text-yellow-200/90 text-base sm:text-lg mb-2 tracking-wide">
+              Kerstlijst 2026
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-bold text-yellow-300 font-kerst">
+              Wie ben jij?
+            </h1>
+            <p className="mt-3 text-white/80 text-sm sm:text-base">
+              Kies eerlijk je eigen naam
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:gap-4">
+            {FAMILY.map((member) => (
+              <button
+                key={member.name}
+                type="button"
+                onClick={() => login(member.name)}
+                className="login-btn bg-white text-red-800 font-bold text-xl sm:text-2xl py-3.5 sm:py-4 rounded-xl shadow-md border-b-4 border-red-900 font-kerst"
+              >
+                Ik ben {member.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 
-  // ✅ DE NORMALE HOME PAGINA (Als we weten wie je bent)
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden text-white"
-      // OPMERKING: De globale background in index.css regelt de kleur, maar we laten dit staan voor zekerheid
-    >
-      <div className="absolute top-4 right-4 z-20">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:p-6 relative text-white">
+      <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
         <button
+          type="button"
           onClick={logout}
-          className="bg-black/30 hover:bg-black/50 text-white text-sm px-3 py-1 rounded-full backdrop-blur-sm border border-white/20"
+          className="bg-black/30 hover:bg-black/50 text-white text-xs sm:text-sm px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/20"
         >
-          Niet {currentUser}? Uitloggen
+          Niet {user}? Uitloggen
         </button>
       </div>
 
-      <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
-        <h1
-          className="text-6xl md:text-9xl text-yellow-300 font-bold mb-4 drop-shadow-lg text-center leading-tight"
-          style={{ fontFamily: '"Mountains of Christmas", serif' }}
-        >
-          Kerstmis 2025
-        </h1>
+      <div className="relative z-10 max-w-6xl w-full flex flex-col items-center">
+        <div className="text-center mb-8 sm:mb-10">
+          <div className="text-4xl sm:text-5xl mb-3" aria-hidden="true">
+            🎄
+          </div>
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-yellow-300 font-bold leading-tight font-kerst">
+            Kerstmis 2026
+          </h1>
+          <p className="text-white text-lg sm:text-xl md:text-2xl mt-3 sm:mt-4 font-bold tracking-wide font-kerst">
+            Hoi {user}! Voor wie zoeken we cadeautjes?
+          </p>
+        </div>
 
-        <p
-          className="text-white text-xl md:text-2xl mb-8 font-bold tracking-wider text-center drop-shadow-md"
-          style={{ fontFamily: '"Mountains of Christmas", serif' }}
-        >
-          Hoi {currentUser}! Voor wie zoeken we cadeautjes?
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full px-4">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 w-full">
           {FAMILY.map((member) => (
             <Link
               key={member.name}
               to={`/list/${member.name}`}
-              className={`group relative overflow-hidden rounded-3xl shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-yellow-300/40 border-4 border-white/20 hover:border-yellow-300`}
+              className="person-tile group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl border-4 border-white/20 hover:border-yellow-300 w-full max-w-[280px] sm:max-w-[260px] md:w-[220px] lg:w-[240px]"
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${member.color} opacity-90 group-hover:opacity-100 transition-opacity`}
-              ></div>
-              <div className="relative p-8 flex flex-col items-center justify-center h-full min-h-[220px]">
-                <div className="text-6xl mb-4 transform group-hover:scale-125 transition-transform duration-300 drop-shadow-md">
-                  {member.name === currentUser ? "📝" : "🎁"}
+              />
+              <div className="relative px-6 py-8 sm:p-8 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[220px]">
+                <div className="text-5xl sm:text-6xl mb-3 sm:mb-4 transition-transform duration-300 group-hover:scale-110">
+                  {member.name === user ? "📝" : "🎁"}
                 </div>
-                <span
-                  className="text-4xl text-white font-bold drop-shadow-md"
-                  style={{ fontFamily: '"Mountains of Christmas", serif' }}
-                >
+                <span className="text-3xl sm:text-4xl text-white font-bold font-kerst">
                   {member.name}
                 </span>
+                {member.name === user && (
+                  <span className="mt-2 text-xs sm:text-sm text-white/90 bg-black/20 px-2 py-0.5 rounded-full">
+                    Jouw lijstje
+                  </span>
+                )}
               </div>
             </Link>
           ))}
